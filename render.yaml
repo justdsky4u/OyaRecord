@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: oyarecord-web
+    env: node
+    plan: free
+    buildCommand: cd apps/web && npm install && npm run build
+    startCommand: cd apps/web && npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+  - type: web
+    name: oyarecord-backend
+    env: node
+    plan: free
+    buildCommand: cd backend && npm install && npm run build
+    startCommand: cd backend && npm run start
+    envVars:
+      - key: PORT
+        value: 5000

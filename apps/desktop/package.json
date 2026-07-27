@@ -1,0 +1,29 @@
+{
+  "name": "@oyarecord/desktop",
+  "version": "1.0.0",
+  "description": "OyaREcord desktop wrapper for the voice ledger web dashboard.",
+  "author": "OyaREcord Team",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^25.3.0",
+    "electron-builder": "^24.6.0"
+  },
+  "build": {
+    "appId": "com.oyarecord.desktop",
+    "productName": "OyaREcord Desktop",
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "buildResources": "../../assets"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    }
+  }
+}
